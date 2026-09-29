@@ -154,20 +154,20 @@ traversal of the tree after insertion. The first two rows are worked.
 |---|---|---|---|
 | 40 | None (Root) | Root | `[40]` |
 | 20 | 40 | Left | `[20, 40]` |
-| 60 | TODO | TODO | TODO |
-| 10 | TODO | TODO | TODO |
-| 30 | TODO | TODO | TODO |
-| 50 | TODO | TODO | TODO |
-| 70 | TODO | TODO | TODO |
+| 60 | 40 | Right | TODO |
+| 10 | 20 | Left | TODO |
+| 30 | 20 | Right | TODO |
+| 50 | 60 | Left | TODO |
+| 70 | 60 | Right | TODO |
 
 ### 1.2 Trace: Deletion
 
 Starting from the tree built in 1.1 with keys `[10, 20, 30, 40, 50, 60, 70]`,
 perform the following three deletions sequentially:
 
-1. Delete key `10`
-2. Delete key `20`
-3. Delete key `40`
+1. Delete key `10` 20 30 40 50 60 70
+2. Delete key `20`30 40 50 60 70
+3. Delete key `40`30 50 60 70
 
 **TODO 1.2:** Complete the table below. Identify the deletion case (0 children,
 1 child, or 2 children), the successor key used (if applicable), which node was
@@ -178,7 +178,7 @@ worked.
 |---|---|---|---|---|
 | 10 | 0 children (leaf) | None | 10 | `[20, 30, 40, 50, 60, 70]` |
 | 20 | TODO | TODO | TODO | TODO |
-| 40 | TODO | TODO | TODO | TODO |
+| 40 | TODO | TODO | TODO | TODO | (Done above)
 
 ### 1.3 Implementation
 
@@ -383,8 +383,8 @@ the root, 20 is its left child, and 10 is 20's left child).
 | Node | Parent after | Left after | Right after | Height after |
 |---|---|---|---|---|
 | 20 | `None` (root) | 10 | 30 | 1 |
-| 10 | TODO | TODO | TODO | TODO |
-| 30 | TODO | TODO | TODO | TODO |
+| 10 | 20 | `None` | `None` | 0 |
+| 30 | 20 | `None` | `None` | 0 |
 
 Confirm that the in-order traversal of the keys remains `[10, 20, 30]` both
 before and after the rotation.
@@ -412,7 +412,7 @@ The AVL insertion checks will report `[TODO]` until you finish Part 4.
 
 **TODO 3.3:** When rotating node $x$ to the left around its right child $y$, why
 must the height of $x$ be recalculated before the height of $y$?
-
+after rotation x becomes y left child, x height needs to use the new height first since y's update relies on x's update. 
 A single rotation modifies a fixed set of pointers and updates 2 height fields,
 taking $\Theta(1)$ time and $\Theta(1)$ auxiliary space. A double rotation
 consists of two single rotations, also running in $\Theta(1)$ time.
@@ -511,11 +511,11 @@ Insert the keys `[30, 10, 20]` into an empty AVL tree, once with each method.
 **TODO 4.2:** Answer the following:
 
 1. **Iterative insertion:** After inserting `20`, in what order does the
-   algorithm visit the ancestors, and how does it move between them?
-2. **Recursive insertion:** After inserting `20`, in what order do the
+   algorithm visit the ancestors, and how does it move between them? smallest to greatest
+2. **Recursive insertion:** After inserting `20`, in what order do the smallest to greatest
    recursive calls finish rebalancing their nodes?
-3. Which node is the first unbalanced node in each version?
-4. How much extra memory does each version use, in terms of the tree height
+3. Which node is the first unbalanced node in each version? the leaf nodes towards the end.  
+4. How much extra memory does each version use, in terms of the tree height unsure
    $h$? Explain why they differ.
 
 Both versions run in $O(\log n)$ time because an AVL tree has height
