@@ -101,12 +101,12 @@ skipping the item, the value for taking it, and the resulting cell value.
 
 | Cell | Skip | Take | Result |
 |---|---|---|---|
-| `dp[2][5]` | TODO | TODO | TODO |
-| `dp[2][10]` | TODO | TODO | TODO |
-| `dp[3][10]` | TODO | TODO | TODO |
+| `dp[2][5]` | 0 | 20 | 20 |
+| `dp[2][10]` | 30 | 20 | 30 |
+| `dp[3][10]` | 30 | 40 | 40 |
 
 Which items produce the final answer? Give their total weight and value.
-
+Items 2 and 3 total weight is 10 and total value is 40. going greedy takes item 1 and gets only 30 
 **TODO**
 
 ### Recover the selected items
@@ -144,15 +144,18 @@ Keep all inputs unchanged.
     and `W`. Give the traceback time separately.
 
     **TODO**
+    table has n+1 times W+1 cells with each cell filling in 0(1) time. Building it takes O(nW) time and O(nW) space. It takes O(n) time
 
 2.  A positive capacity stored in `b` binary bits can be as large as
     `2^b - 1`. Why is the table algorithm called *pseudo-polynomial*? What
     happens to its number of columns as `b` grows?
 
+The running time is polynomial in value of W not size of input. W is written in b bits, with max size being 2^b-1 so table has 2^b collumns. Each extra bit doubles the nuimber of columns so the alg. is exponential is why its called pseudo polynomial.
     **TODO**
 
 3.  Memoization would instead start at `dp[n][W]` and save only the cells
     that the recursion reaches. Give one advantage of each approach.
+    It computes the cells the recursion reaches which can be fewer than nW. 
 
     **TODO**
 
@@ -246,10 +249,12 @@ Empty input strings are valid and have an empty LCS. Keep inputs unchanged.
 
     **TODO**
 
+    Table has m+1 times n+1 cells with each filled in O (1) time, so O(mn) time and 0(nm) space. There are max m+n steps which is 0(m+n) time.
+
 2.  If we only needed the length, which rows would we need to keep while
     computing a new row?
 
-    **TODO**
+  Only previous row and current row. 
 
 ---
 
@@ -321,12 +326,14 @@ Use the lecture network with `s = 0`, `A = 1`, `B = 2`, and `t = 3`:
 | Round | Path | Bottleneck | Total flow |
 |---|---|---|---|
 | 1 | `s -> A -> t` | 7 | 7 |
-| 2 | TODO | TODO | TODO |
-| 3 | TODO | TODO | TODO |
+| 2 | s-b-t | 8 | 15 |
+| 3 | s-a-b-t | 2 | 17 |
 
 After round 3, BFS cannot reach `t`. Which vertices can it reach? Use them
 as `S`. List the edges from `S` to `T` and add their capacities. How does
 this compare with the total flow?
+
+After 3 round, bfs reaches s= s,a,b. s->a has 1 unit and a->b has 3. it wont reach t since a-t and b-t are full. so T=t. The cuts capacity is 17 which is total flow. 
 
 **TODO**
 
